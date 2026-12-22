@@ -2,37 +2,32 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-# Sample financial data
-data = {
-    "Month": ["January", "February", "March", "April", "May", "June"],
-    "Revenue": [15000, 18000, 16500, 21000, 23000, 25000],
-    "Expenses": [10000, 12000, 11000, 14000, 15000, 16000]
-}
+# Load financial data from CSV file
+df = pd.read_csv("financial_data.csv")
 
-# Create DataFrame
-df = pd.DataFrame(data)
-
-# Calculate profit
+# Calculate monthly profit
 df["Profit"] = df["Revenue"] - df["Expenses"]
 
-# Display financial data
-print("Financial Data Analysis")
+# Display financial analysis
+print("FINANCIAL DATA ANALYSIS")
 print(df)
 
-# Calculate totals
-print("\nTotal Revenue:", df["Revenue"].sum())
-print("Total Expenses:", df["Expenses"].sum())
-print("Total Profit:", df["Profit"].sum())
+# Calculate financial indicators
+total_revenue = df["Revenue"].sum()
+total_expenses = df["Expenses"].sum()
+total_profit = df["Profit"].sum()
 
-# Calculate profit margin
-profit_margin = (df["Profit"].sum() / df["Revenue"].sum()) * 100
-print("Overall Profit Margin:", round(profit_margin, 2), "%")
+profit_margin = (total_profit / total_revenue) * 100
 
-# Visualize revenue and expenses
+print("\nTotal Revenue:", total_revenue)
+print("Total Expenses:", total_expenses)
+print("Total Profit:", total_profit)
+print("Profit Margin:", round(profit_margin, 2), "%")
+
+# Revenue and Expenses Chart
 plt.figure(figsize=(10, 5))
 plt.plot(df["Month"], df["Revenue"], marker="o", label="Revenue")
 plt.plot(df["Month"], df["Expenses"], marker="o", label="Expenses")
-
 plt.title("Monthly Revenue vs Expenses")
 plt.xlabel("Month")
 plt.ylabel("Amount")
@@ -42,10 +37,10 @@ plt.tight_layout()
 plt.savefig("financial_analysis.png")
 plt.show()
 
-# Visualize monthly profit
+# Monthly Profit Chart
 plt.figure(figsize=(10, 5))
 plt.bar(df["Month"], df["Profit"])
-plt.title("Monthly Profit")
+plt.title("Monthly Profit Analysis")
 plt.xlabel("Month")
 plt.ylabel("Profit")
 plt.tight_layout()
